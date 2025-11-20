@@ -50,6 +50,14 @@ import { CompassIcon } from './components/CompassIcon';
 import { NavigationArrowIcon } from './components/NavigationArrowIcon';
 import { MapIcon } from './components/MapIcon';
 import { RouteIcon } from './components/RouteIcon';
+
+// Gallery Animation Icons (NEW)
+import { Icon3DHoverEffect } from './components/Icon3DHoverEffect';
+import { PlayPauseMorphIcon } from './components/PlayPauseMorphIcon';
+import { SearchCloseMorphIcon } from './components/SearchCloseMorphIcon';
+import { ParticleSuccessIcon } from './components/ParticleSuccessIcon';
+import { CircularRevealIcon } from './components/CircularRevealIcon';
+
 import { createFPSCounter } from './utils/performance';
 import './App.css';
 
@@ -105,8 +113,8 @@ function App() {
             <div className="preview-card">
               <div className="animation-badge single">Single</div>
               <Icon3DHoverEffect size={80} />
-              <h4>3D Hover</h4>
-              <small>3D Transform only</small>
+              <h4>3D Dimm Illumination</h4>
+              <small>3D light path trace</small>
             </div>
 
             <div className="preview-card">
