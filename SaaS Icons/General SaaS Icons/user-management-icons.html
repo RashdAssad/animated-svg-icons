@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Icons - SaaS Icon Library</title>
+    <style>
+        /* Using the same styles as dashboard-analytics-icons.html for consistency */
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --background: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        
+        .header { text-align: center; margin-bottom: 3rem; padding: 2rem 0; }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 0.5rem; }
+        
+        .header .category {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .icon-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .icon-card:hover::before { opacity: 0.1; }
+        
+        .icon-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .icon-wrapper {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon-wrapper svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--primary-color);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s ease;
+        }
+
+        .icon-card:hover .icon-wrapper svg { stroke: var(--secondary-color); }
+
+        .icon-info { text-align: center; z-index: 1; }
+        .icon-info h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .icon-info .use-case { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.5rem; }
+        
+        .icon-info .recommended {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--success-color);
+            margin-top: 0.5rem;
+        }
+
+        .animate-scale { animation: scaleAnim 0.5s ease-in-out; }
+        .animate-pulse { animation: pulse 0.8s ease-in-out; }
+        .animate-bounce { animation: bounce 0.6s ease-in-out; }
+        .animate-shake { animation: shake 0.5s ease-in-out; }
+
+        @keyframes scaleAnim { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.8; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .icons-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>User Management Icons</h1>
+            <p class="subtitle">Professional icons for user accounts, teams, and permissions</p>
+            <span class="category">General SaaS Icons - Category 2 of 8</span>
+        </header>
+        
+        <div class="icons-grid" id="iconsGrid"></div>
+    </div>
+
+    <script>
+        const icons = [
+            {
+                id: 1,
+                name: "User Profile",
+                animation: "animate-scale",
+                useCase: "Individual user account, profile access, account menu, personal settings",
+                recommended: "Profile Pages, Account Dropdown",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="35" r="15" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M25 80 C25 65 35 55 50 55 C65 55 75 65 75 80" stroke="currentColor" stroke-width="3" fill="none"/>
+                </svg>`
+            },
+            {
+                id: 2,
+                name: "Team Group",
+                animation: "animate-pulse",
+                useCase: "Multiple users, team management, group collaboration, organization",
+                recommended: "Team Pages, Collaboration",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="35" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="65" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M15 75 C15 62 23 52 35 52 C38 52 41 53 44 54" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                    <path d="M56 54 C59 53 62 52 65 52 C77 52 85 62 85 75" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                    <circle cx="50" cy="45" r="13" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M28 85 C28 72 37 62 50 62 C63 62 72 72 72 85" stroke="currentColor" stroke-width="3" fill="none"/>
+                </svg>`
+            },
+            {
+                id: 3,
+                name: "Add User",
+                animation: "animate-bounce",
+                useCase: "Invite user, create account, team expansion, member addition",
+                recommended: "User Invitation, Sign Up",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="40" cy="35" r="15" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M15 80 C15 65 25 55 40 55 C45 55 49 56 53 58" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="70" cy="65" r="18" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="70" y1="55" x2="70" y2="75" stroke="currentColor" stroke-width="3"/>
+                    <line x1="60" y1="65" x2="80" y2="65" stroke="currentColor" stroke-width="3"/>
+                </svg>`
+            },
+            {
+                id: 4,
+                name: "Remove User",
+                animation: "animate-shake",
+                useCase: "Remove member, deactivate account, revoke access, team reduction",
+                recommended: "User Deletion, Access Removal",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="40" cy="35" r="15" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M15 80 C15 65 25 55 40 55 C45 55 49 56 53 58" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="70" cy="65" r="18" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="60" y1="65" x2="80" y2="65" stroke="currentColor" stroke-width="3"/>
+                </svg>`
+            },
+            {
+                id: 5,
+                name: "User Permissions",
+                animation: "animate-pulse",
+                useCase: "Access control, role management, security settings, permission editor",
+                recommended: "Admin Panels, Security",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="35" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M15 70 C15 58 23 48 35 48 C40 48 44 50 47 52" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                    <path d="M55 40 L55 65 C55 70 60 73 65 73 C70 73 75 70 75 65 L75 40 C75 35 70 30 65 30 C60 30 55 35 55 40 Z" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="65" cy="58" r="3" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 6,
+                name: "Role Assignment",
+                animation: "animate-scale",
+                useCase: "Assign roles, define responsibilities, access levels, title management",
+                recommended: "Role Management, Hierarchies",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="40" r="15" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M25 80 C25 65 35 55 50 55 C65 55 75 65 75 80" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="70" cy="30" r="10" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                    <path d="M60 23 L65 28 L78 18" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                </svg>`
+            },
+            {
+                id: 7,
+                name: "User Settings",
+                animation: "animate-pulse",
+                useCase: "User-specific configuration, account settings, profile preferences",
+                recommended: "Settings Pages, Preferences",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="35" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M15 70 C15 58 23 48 35 48 C40 48 44 50 47 52" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                    <circle cx="68" cy="60" r="10" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="68" y1="45" x2="68" y2="50" stroke="currentColor" stroke-width="2"/>
+                    <line x1="68" y1="70" x2="68" y2="75" stroke="currentColor" stroke-width="2"/>
+                    <line x1="53" y1="60" x2="58" y2="60" stroke="currentColor" stroke-width="2"/>
+                    <line x1="78" y1="60" x2="83" y2="60" stroke="currentColor" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 8,
+                name: "Avatar Upload",
+                animation: "animate-bounce",
+                useCase: "Profile photo upload, avatar change, image placeholder, identity visual",
+                recommended: "Profile Editing, User Setup",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="50" cy="45" r="12" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                    <path d="M25 75 C25 63 35 53 50 53 C65 53 75 63 75 75" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                    <circle cx="70" cy="25" r="8" fill="currentColor"/>
+                    <line x1="70" y1="20" x2="70" y2="30" stroke="var(--background)" stroke-width="2"/>
+                    <line x1="65" y1="25" x2="75" y2="25" stroke="var(--background)" stroke-width="2"/>
+                </svg>`
+            }
+        ];
+
+        const iconsGrid = document.getElementById('iconsGrid');
+
+        icons.forEach(icon => {
+            const card = document.createElement('div');
+            card.className = 'icon-card';
+            card.innerHTML = `
+                <div class="icon-wrapper">${icon.svg}</div>
+                <div class="icon-info">
+                    <h3>${icon.name}</h3>
+                    <p class="use-case">${icon.useCase}</p>
+                    <span class="recommended">${icon.recommended}</span>
+                </div>
+            `;
+
+            card.addEventListener('click', function() {
+                const svgElement = this.querySelector('.icon-wrapper svg');
+                svgElement.className = '';
+                void svgElement.offsetWidth;
+                svgElement.classList.add(icon.animation);
+                setTimeout(() => { svgElement.className = ''; }, 1000);
+            });
+
+            iconsGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

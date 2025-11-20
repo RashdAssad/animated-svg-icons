@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Organized Icon Library - Progressive Learning</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --background: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --section-bg: #1a2332;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1600px; margin: 0 auto; padding: 2rem; }
+        
+        /* Main Header */
+        .main-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+        }
+
+        .main-header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .main-header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .main-header .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            margin: 5rem 0 3rem 0;
+            padding: 2rem;
+            background: var(--section-bg);
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .section-divider h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-divider .description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Subsection Header */
+        .subsection-header {
+            margin: 3rem 0 2rem 0;
+            padding: 1.5rem;
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .subsection-header h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .subsection-header .count {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Icons Grid */
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .icon-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .icon-card:hover::before { opacity: 0.1; }
+        
+        .icon-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon-wrapper svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--primary-color);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s ease;
+        }
+
+        .icon-card:hover .icon-wrapper svg { stroke: var(--secondary-color); }
+
+        .icon-info { text-align: center; z-index: 1; }
+        .icon-info h4 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .icon-info .use-case { 
+            color: var(--text-secondary); 
+            font-size: 0.8rem; 
+            line-height: 1.4;
+        }
+
+        /* Animations */
+        .animate-spin { animation: spin 1s ease-in-out; }
+        .animate-bounce { animation: bounce 0.6s ease-in-out; }
+        .animate-pulse { animation: pulse 0.8s ease-in-out; }
+        .animate-scale { animation: scaleAnim 0.5s ease-in-out; }
+        .animate-shake { animation: shake 0.5s ease-in-out; }
+        .animate-flip { animation: flip 0.6s ease-in-out; }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.8; } }
+        @keyframes scaleAnim { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+        @keyframes flip { 0% { transform: perspective(400px) rotateY(0); } 100% { transform: perspective(400px) rotateY(360deg); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header h1 { font-size: 2.5rem; }
+            .section-divider h2 { font-size: 2rem; }
+            .icons-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- MAIN HEADER -->
+        <header class="main-header">
+            <h1>Complete Icon Library</h1>
+            <p class="subtitle">Progressive Learning Path: From Basic to Advanced SaaS Applications</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">54</div>
+                    <div class="stat-label">Total Icons</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Animations</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECTION 1: BASIC WEBSITE ICONS -->
+        <div class="section-divider">
+            <h2>Level 1: Basic Website Icons</h2>
+            <p class="description">Essential icons for simple websites and landing pages</p>
+            <span class="level-badge">Beginner • 12 Icons</span>
+        </div>
+
+        <div class="subsection-header">
+            <h3>Core Navigation & Actions</h3>
+            <p class="count">12 fundamental icons every website needs</p>
+        </div>
+
+        <div class="icons-grid" id="basicWebsiteIcons"></div>
+
+        <!-- SECTION 2: BASIC WEB APP ICONS -->
+        <div class="section-divider">
+            <h2>Level 2: Basic Web Application Icons</h2>
+            <p class="description">Icons for interactive web applications with user accounts</p>
+            <span class="level-badge">Intermediate • 12 Icons</span>
+        </div>
+
+        <div class="subsection-header">
+            <h3>User Management & Content Actions</h3>
+            <p class="count">Icons for user interactions and content management</p>
+        </div>
+
+        <div class="icons-grid" id="basicWebAppIcons"></div>
+
+        <!-- SECTION 3: ADVANCED WEB APP ICONS -->
+        <div class="section-divider">
+            <h2>Level 3: Advanced Web Application Icons</h2>
+            <p class="description">Rich features for complex applications</p>
+            <span class="level-badge">Advanced • 12 Icons</span>
+        </div>
+
+        <div class="subsection-header">
+            <h3>Media, Communication & Organization</h3>
+            <p class="count">Advanced features and multimedia support</p>
+        </div>
+
+        <div class="icons-grid" id="advancedWebAppIcons"></div>
+
+        <!-- SECTION 4: GENERAL SAAS ICONS -->
+        <div class="section-divider">
+            <h2>Level 4: General SaaS Platform Icons</h2>
+            <p class="description">Professional business application essentials</p>
+            <span class="level-badge">Professional • 18 Icons</span>
+        </div>
+
+        <div class="subsection-header">
+            <h3>Dashboard & Analytics (10 Icons)</h3>
+            <p class="count">Data visualization and business intelligence</p>
+        </div>
+
+        <div class="icons-grid" id="saasAnalyticsIcons"></div>
+
+        <div class="subsection-header">
+            <h3>User Management (8 Icons)</h3>
+            <p class="count">Team collaboration and access control</p>
+        </div>
+
+        <div class="icons-grid" id="saasUserMgmtIcons"></div>
+
+    </div>
+
+    <script>        // ============================================
+        // ICON DATA - ORGANIZED BY LEARNING LEVELS
+        // ============================================
+
+        // LEVEL 1: BASIC WEBSITE ICONS (12 icons)
+        const basicWebsiteIcons = [
+            { name: "Heart", animation: "animate-pulse", useCase: "Like buttons, favorites, wishlists",
+              svg: `<svg viewBox="0 0 100 100"><path d="M50 85 L20 55 C10 45 10 30 20 20 C30 10 45 10 50 20 C55 10 70 10 80 20 C90 30 90 45 80 55 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Menu", animation: "animate-spin", useCase: "Mobile navigation, hamburger menus",
+              svg: `<svg viewBox="0 0 100 100"><line x1="20" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="3"/><line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="3"/><line x1="20" y1="70" x2="80" y2="70" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Search", animation: "animate-bounce", useCase: "Search bars, find functionality",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="40" cy="40" r="20" stroke="currentColor" stroke-width="3" fill="none"/><line x1="55" y1="55" x2="75" y2="75" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Star", animation: "animate-pulse", useCase: "Ratings, favorites, featured content",
+              svg: `<svg viewBox="0 0 100 100"><path d="M50 15 L58 40 L85 40 L63 55 L70 80 L50 65 L30 80 L37 55 L15 40 L42 40 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Mail", animation: "animate-flip", useCase: "Email, contact forms, messages",
+              svg: `<svg viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="40" rx="5" stroke="currentColor" stroke-width="3" fill="none"/><polyline points="20,35 50,55 80,35" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Bell", animation: "animate-shake", useCase: "Notifications, alerts, reminders",
+              svg: `<svg viewBox="0 0 100 100"><path d="M50 20 L50 25 M35 75 L65 75 M50 75 L50 85 C50 88 48 90 45 90 C42 90 40 88 40 85 L40 75" stroke="currentColor" stroke-width="3"/><path d="M50 25 C35 25 30 35 30 50 L30 65 C30 68 28 70 25 72 L75 72 C72 70 70 68 70 65 L70 50 C70 35 65 25 50 25 Z" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Settings", animation: "animate-spin", useCase: "Configuration, preferences, options",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="12" stroke="currentColor" stroke-width="3" fill="none"/><path d="M50 20 L50 30 M50 70 L50 80 M20 50 L30 50 M70 50 L80 50 M30 30 L35 35 M65 65 L70 70 M70 30 L65 35 M35 65 L30 70" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Home", animation: "animate-scale", useCase: "Homepage, dashboard, main navigation",
+              svg: `<svg viewBox="0 0 100 100"><path d="M20 50 L50 20 L80 50 L80 80 L60 80 L60 60 L40 60 L40 80 L20 80 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Lock", animation: "animate-shake", useCase: "Security, password, private content",
+              svg: `<svg viewBox="0 0 100 100"><rect x="30" y="50" width="40" height="35" rx="5" stroke="currentColor" stroke-width="3" fill="none"/><path d="M35 50 L35 35 C35 25 40 20 50 20 C60 20 65 25 65 35 L65 50" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="50" cy="67" r="5" fill="currentColor"/></svg>` },
+            { name: "User", animation: "animate-scale", useCase: "Profile, account, login",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="35" r="15" stroke="currentColor" stroke-width="3" fill="none"/><path d="M25 80 C25 65 35 55 50 55 C65 55 75 65 75 80" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Cart", animation: "animate-bounce", useCase: "Shopping, e-commerce, checkout",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="35" cy="85" r="5" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="70" cy="85" r="5" stroke="currentColor" stroke-width="3" fill="none"/><path d="M20 20 L30 20 L40 65 L75 65 L80 35 L35 35" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Info", animation: "animate-pulse", useCase: "Information, help, tooltips",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="45" x2="50" y2="70" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="35" r="3" fill="currentColor"/></svg>` }
+        ];
+
+        // LEVEL 2: BASIC WEB APP ICONS (12 icons)
+        const basicWebAppIcons = [
+            { name: "Download", animation: "animate-bounce", useCase: "File downloads, export",
+              svg: `<svg viewBox="0 0 100 100"><line x1="50" y1="20" x2="50" y2="65" stroke="currentColor" stroke-width="3"/><polyline points="35,50 50,65 65,50" stroke="currentColor" stroke-width="3" fill="none"/><line x1="25" y1="80" x2="75" y2="80" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Upload", animation: "animate-bounce", useCase: "File uploads, import",
+              svg: `<svg viewBox="0 0 100 100"><line x1="50" y1="65" x2="50" y2="20" stroke="currentColor" stroke-width="3"/><polyline points="35,35 50,20 65,35" stroke="currentColor" stroke-width="3" fill="none"/><line x1="25" y1="80" x2="75" y2="80" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Trash", animation: "animate-shake", useCase: "Delete, remove, discard",
+              svg: `<svg viewBox="0 0 100 100"><path d="M30 30 L30 80 C30 85 35 90 40 90 L60 90 C65 90 70 85 70 80 L70 30" stroke="currentColor" stroke-width="3" fill="none"/><line x1="25" y1="30" x2="75" y2="30" stroke="currentColor" stroke-width="3"/><path d="M40 30 L40 20 L60 20 L60 30" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Check", animation: "animate-scale", useCase: "Success, confirmation, completed",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><polyline points="35,50 45,60 65,40" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Close", animation: "animate-spin", useCase: "Cancel, exit, dismiss",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><line x1="35" y1="35" x2="65" y2="65" stroke="currentColor" stroke-width="3"/><line x1="65" y1="35" x2="35" y2="65" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Plus", animation: "animate-scale", useCase: "Add new, create, expand",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="30" x2="50" y2="70" stroke="currentColor" stroke-width="3"/><line x1="30" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Edit", animation: "animate-bounce", useCase: "Modify, update, change",
+              svg: `<svg viewBox="0 0 100 100"><path d="M20 80 L40 80 L75 45 L65 35 L30 70 L30 80 L20 80" stroke="currentColor" stroke-width="3" fill="none"/><path d="M65 35 L75 25 L85 35 L75 45 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Copy", animation: "animate-pulse", useCase: "Duplicate, clone, copy",
+              svg: `<svg viewBox="0 0 100 100"><rect x="25" y="25" width="40" height="50" rx="5" stroke="currentColor" stroke-width="3" fill="none"/><path d="M35 25 L35 20 C35 17 37 15 40 15 L70 15 C73 15 75 17 75 20 L75 60 C75 63 73 65 70 65 L65 65" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Link", animation: "animate-flip", useCase: "Hyperlinks, connections, URLs",
+              svg: `<svg viewBox="0 0 100 100"><path d="M40 30 L30 30 C20 30 15 35 15 45 C15 55 20 60 30 60 L40 60" stroke="currentColor" stroke-width="3" fill="none"/><path d="M60 30 L70 30 C80 30 85 35 85 45 C85 55 80 60 70 60 L60 60" stroke="currentColor" stroke-width="3" fill="none"/><line x1="35" y1="45" x2="65" y2="45" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Share", animation: "animate-pulse", useCase: "Social sharing, distribution",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="70" cy="30" r="12" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="30" cy="50" r="12" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="70" cy="70" r="12" stroke="currentColor" stroke-width="3" fill="none"/><line x1="41" y1="45" x2="59" y2="35" stroke="currentColor" stroke-width="3"/><line x1="41" y1="55" x2="59" y2="65" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Flag", animation: "animate-shake", useCase: "Report, mark, bookmark",
+              svg: `<svg viewBox="0 0 100 100"><line x1="25" y1="20" x2="25" y2="85" stroke="currentColor" stroke-width="3"/><path d="M25 20 L70 20 L60 35 L70 50 L25 50 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Filter", animation: "animate-bounce", useCase: "Data filtering, search refinement",
+              svg: `<svg viewBox="0 0 100 100"><path d="M20 25 L80 25 L55 55 L55 80 L45 85 L45 55 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` }
+        ];
+
+        // LEVEL 3: ADVANCED WEB APP ICONS (12 icons)
+        const advancedWebAppIcons = [
+            { name: "Clock", animation: "animate-spin", useCase: "Time tracking, schedules, history",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="50" x2="50" y2="25" stroke="currentColor" stroke-width="3"/><line x1="50" y1="50" x2="65" y2="50" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="3" fill="currentColor"/></svg>` },
+            { name: "Calendar", animation: "animate-flip", useCase: "Date pickers, scheduling, events",
+              svg: `<svg viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="55" rx="5" stroke="currentColor" stroke-width="3" fill="none"/><line x1="20" y1="45" x2="80" y2="45" stroke="currentColor" stroke-width="3"/><line x1="35" y1="20" x2="35" y2="35" stroke="currentColor" stroke-width="3"/><line x1="65" y1="20" x2="65" y2="35" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Folder", animation: "animate-bounce", useCase: "File organization, directories",
+              svg: `<svg viewBox="0 0 100 100"><path d="M20 35 L20 75 C20 78 22 80 25 80 L75 80 C78 80 80 78 80 75 L80 40 C80 37 78 35 75 35 L50 35 L45 25 L25 25 C22 25 20 27 20 30 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Image", animation: "animate-scale", useCase: "Photo galleries, media uploads",
+              svg: `<svg viewBox="0 0 100 100"><rect x="20" y="25" width="60" height="50" rx="5" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="35" cy="40" r="7" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="20,60 35,45 50,55 65,40 80,50 80,75 20,75" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Video", animation: "animate-pulse", useCase: "Video content, media players",
+              svg: `<svg viewBox="0 0 100 100"><rect x="20" y="30" width="50" height="40" rx="5" stroke="currentColor" stroke-width="3" fill="none"/><path d="M70 40 L85 30 L85 70 L70 60 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Mic", animation: "animate-shake", useCase: "Voice recording, audio input",
+              svg: `<svg viewBox="0 0 100 100"><rect x="42" y="20" width="16" height="30" rx="8" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 45 C30 55 38 65 50 65 C62 65 70 55 70 45" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="65" x2="50" y2="80" stroke="currentColor" stroke-width="3"/><line x1="38" y1="80" x2="62" y2="80" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Camera", animation: "animate-flip", useCase: "Photo capture, image input",
+              svg: `<svg viewBox="0 0 100 100"><rect x="20" y="35" width="60" height="45" rx="5" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="50" cy="57" r="15" stroke="currentColor" stroke-width="3" fill="none"/><path d="M40 35 L45 25 L55 25 L60 35" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="70" cy="45" r="3" fill="currentColor"/></svg>` },
+            { name: "Globe", animation: "animate-spin", useCase: "Language, internationalization, web",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="3" fill="none"/><ellipse cx="50" cy="50" rx="15" ry="30" stroke="currentColor" stroke-width="2" fill="none"/><line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="2"/></svg>` },
+            { name: "Bookmark", animation: "animate-pulse", useCase: "Save for later, favorites",
+              svg: `<svg viewBox="0 0 100 100"><path d="M30 20 L30 85 L50 70 L70 85 L70 20 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Tag", animation: "animate-shake", useCase: "Labels, categories, keywords",
+              svg: `<svg viewBox="0 0 100 100"><path d="M25 40 L40 25 L75 25 L75 60 L50 85 L25 60 Z" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="55" cy="40" r="5" fill="currentColor"/></svg>` },
+            { name: "Eye", animation: "animate-scale", useCase: "View, visibility toggle, preview",
+              svg: `<svg viewBox="0 0 100 100"><path d="M15 50 Q50 20 85 50 Q50 80 15 50" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="50" cy="50" r="15" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="50" cy="50" r="7" fill="currentColor"/></svg>` },
+            { name: "Lightning", animation: "animate-bounce", useCase: "Fast actions, power features",
+              svg: `<svg viewBox="0 0 100 100"><path d="M55 15 L30 50 L45 50 L40 85 L70 45 L55 45 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` }
+        ];
+        // LEVEL 4: SAAS ANALYTICS ICONS (10 icons)
+        const saasAnalyticsIcons = [
+            { name: "Bar Chart", animation: "animate-bounce", useCase: "Statistical data, comparisons, metrics",
+              svg: `<svg viewBox="0 0 100 100"><rect x="15" y="60" width="15" height="30" stroke="currentColor" stroke-width="3" fill="none"/><rect x="40" y="40" width="15" height="50" stroke="currentColor" stroke-width="3" fill="none"/><rect x="65" y="25" width="15" height="65" stroke="currentColor" stroke-width="3" fill="none"/><line x1="10" y1="90" x2="90" y2="90" stroke="currentColor" stroke-width="2"/></svg>` },
+            { name: "Line Chart", animation: "animate-pulse", useCase: "Trends over time, growth metrics",
+              svg: `<svg viewBox="0 0 100 100"><polyline points="15,70 35,50 55,60 75,30 90,40" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="15" cy="70" r="4" fill="currentColor"/><circle cx="35" cy="50" r="4" fill="currentColor"/><circle cx="55" cy="60" r="4" fill="currentColor"/><circle cx="75" cy="30" r="4" fill="currentColor"/><circle cx="90" cy="40" r="4" fill="currentColor"/></svg>` },
+            { name: "Pie Chart", animation: "animate-spin", useCase: "Proportions, percentages, distribution",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="50" x2="50" y2="15" stroke="currentColor" stroke-width="3"/><line x1="50" y1="50" x2="80" y2="35" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Dashboard Grid", animation: "animate-scale", useCase: "Dashboard navigation, widget layout",
+              svg: `<svg viewBox="0 0 100 100"><rect x="15" y="15" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/><rect x="55" y="15" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/><rect x="15" y="55" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/><rect x="55" y="55" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "KPI Metric", animation: "animate-pulse", useCase: "Key performance indicators, goals",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><polyline points="35,50 45,60 65,35" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Report", animation: "animate-bounce", useCase: "Generate reports, documentation",
+              svg: `<svg viewBox="0 0 100 100"><path d="M30 15 L30 85 L70 85 L70 30 L55 15 Z" stroke="currentColor" stroke-width="3" fill="none"/><polyline points="55,15 55,30 70,30" stroke="currentColor" stroke-width="3" fill="none"/><line x1="40" y1="45" x2="60" y2="45" stroke="currentColor" stroke-width="2"/><line x1="40" y1="55" x2="60" y2="55" stroke="currentColor" stroke-width="2"/></svg>` },
+            { name: "Export Data", animation: "animate-bounce", useCase: "Export to CSV/PDF, download reports",
+              svg: `<svg viewBox="0 0 100 100"><rect x="25" y="30" width="50" height="45" rx="3" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="40" x2="50" y2="60" stroke="currentColor" stroke-width="3"/><polyline points="40,50 50,60 60,50" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Filter Funnel", animation: "animate-pulse", useCase: "Data filtering, query builder",
+              svg: `<svg viewBox="0 0 100 100"><path d="M20 25 L80 25 L60 50 L60 75 L40 85 L40 50 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Sort", animation: "animate-bounce", useCase: "Sort data, list ordering",
+              svg: `<svg viewBox="0 0 100 100"><polyline points="40,60 50,50 60,60" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="50" x2="50" y2="30" stroke="currentColor" stroke-width="3"/><polyline points="40,50 50,60 60,50" stroke="currentColor" stroke-width="3" fill="none"/><line x1="50" y1="60" x2="50" y2="80" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Refresh", animation: "animate-spin", useCase: "Reload data, synchronize, update",
+              svg: `<svg viewBox="0 0 100 100"><path d="M70 30 C70 30 60 20 50 20 C35 20 25 30 25 45 C25 60 35 70 50 70 C60 70 70 60 70 50" stroke="currentColor" stroke-width="3" fill="none"/><polyline points="60,30 70,30 70,40" fill="currentColor"/></svg>` }
+        ];
+
+        // LEVEL 4: SAAS USER MANAGEMENT ICONS (8 icons)
+        const saasUserMgmtIcons = [
+            { name: "User Profile", animation: "animate-scale", useCase: "Account menu, profile pages",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="35" r="15" stroke="currentColor" stroke-width="3" fill="none"/><path d="M25 80 C25 65 35 55 50 55 C65 55 75 65 75 80" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Team", animation: "animate-pulse", useCase: "Team management, collaboration",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="35" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="65" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/><path d="M15 75 C15 62 23 52 35 52 C38 52 41 53 44 54" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M56 54 C59 53 62 52 65 52 C77 52 85 62 85 75" stroke="currentColor" stroke-width="2.5" fill="none"/><circle cx="50" cy="45" r="13" stroke="currentColor" stroke-width="3" fill="none"/><path d="M28 85 C28 72 37 62 50 62 C63 62 72 72 72 85" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Add User", animation: "animate-bounce", useCase: "Invite, create account",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="40" cy="35" r="15" stroke="currentColor" stroke-width="3" fill="none"/><path d="M15 80 C15 65 25 55 40 55 C45 55 49 56 53 58" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="70" cy="65" r="18" stroke="currentColor" stroke-width="3" fill="none"/><line x1="70" y1="55" x2="70" y2="75" stroke="currentColor" stroke-width="3"/><line x1="60" y1="65" x2="80" y2="65" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Remove User", animation: "animate-shake", useCase: "Deactivate, revoke access",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="40" cy="35" r="15" stroke="currentColor" stroke-width="3" fill="none"/><path d="M15 80 C15 65 25 55 40 55 C45 55 49 56 53 58" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="70" cy="65" r="18" stroke="currentColor" stroke-width="3" fill="none"/><line x1="60" y1="65" x2="80" y2="65" stroke="currentColor" stroke-width="3"/></svg>` },
+            { name: "Permissions", animation: "animate-pulse", useCase: "Access control, role management",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="35" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/><path d="M15 70 C15 58 23 48 35 48 C40 48 44 50 47 52" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M55 40 L55 65 C55 70 60 73 65 73 C70 73 75 70 75 65 L75 40 C75 35 70 30 65 30 C60 30 55 35 55 40 Z" stroke="currentColor" stroke-width="3" fill="none"/></svg>` },
+            { name: "Role Badge", animation: "animate-scale", useCase: "Assign roles, responsibilities",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="40" r="15" stroke="currentColor" stroke-width="3" fill="none"/><path d="M25 80 C25 65 35 55 50 55 C65 55 75 65 75 80" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="70" cy="30" r="10" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>` },
+            { name: "User Settings", animation: "animate-pulse", useCase: "User preferences, configuration",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="35" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/><path d="M15 70 C15 58 23 48 35 48 C40 48 44 50 47 52" stroke="currentColor" stroke-width="2.5" fill="none"/><circle cx="68" cy="60" r="10" stroke="currentColor" stroke-width="3" fill="none"/><line x1="68" y1="45" x2="68" y2="50" stroke="currentColor" stroke-width="2"/><line x1="68" y1="70" x2="68" y2="75" stroke="currentColor" stroke-width="2"/></svg>` },
+            { name: "Avatar", animation: "animate-bounce", useCase: "Profile photo, user identity",
+              svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="50" cy="45" r="12" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M25 75 C25 63 35 53 50 53 C65 53 75 63 75 75" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>` }
+        ];
+
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+        function renderIcons(icons, containerId) {
+            const container = document.getElementById(containerId);
+            icons.forEach(icon => {
+                const card = document.createElement('div');
+                card.className = 'icon-card';
+                card.innerHTML = `
+                    <div class="icon-wrapper">${icon.svg}</div>
+                    <div class="icon-info">
+                        <h4>${icon.name}</h4>
+                        <p class="use-case">${icon.useCase}</p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    const svg = this.querySelector('.icon-wrapper svg');
+                    svg.className = '';
+                    void svg.offsetWidth;
+                    svg.classList.add(icon.animation);
+                    setTimeout(() => svg.className = '', 1000);
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Render all icon sets
+        renderIcons(basicWebsiteIcons, 'basicWebsiteIcons');
+        renderIcons(basicWebAppIcons, 'basicWebAppIcons');
+        renderIcons(advancedWebAppIcons, 'advancedWebAppIcons');
+        renderIcons(saasAnalyticsIcons, 'saasAnalyticsIcons');
+        renderIcons(saasUserMgmtIcons, 'saasUserMgmtIcons');
+    </script>
+</body>
+</html>

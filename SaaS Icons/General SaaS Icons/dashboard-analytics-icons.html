@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard & Analytics Icons - SaaS Icon Library</title>
+    <style>
+        /* ============================================
+           CSS VARIABLES - Easy Theme Customization
+           ============================================ */
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --background: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ============================================
+           HEADER SECTION
+           ============================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .category {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+
+        /* ============================================
+           ICONS GRID LAYOUT
+           ============================================ */
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ============================================
+           ICON CARD STYLING
+           ============================================ */
+        .icon-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .icon-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .icon-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ============================================
+           ICON WRAPPER
+           ============================================ */
+        .icon-wrapper {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon-wrapper svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--primary-color);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s ease;
+        }
+
+        .icon-card:hover .icon-wrapper svg {
+            stroke: var(--secondary-color);
+        }
+
+        /* ============================================
+           ICON INFO SECTION
+           ============================================ */
+        .icon-info {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .icon-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .icon-info .use-case {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .icon-info .recommended {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--success-color);
+            margin-top: 0.5rem;
+        }
+
+        /* ============================================
+           ANIMATION CLASSES
+           ============================================ */
+        .animate-spin {
+            animation: spin 1s ease-in-out;
+        }
+
+        .animate-bounce {
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        .animate-pulse {
+            animation: pulse 0.8s ease-in-out;
+        }
+
+        .animate-scale {
+            animation: scaleAnim 0.5s ease-in-out;
+        }
+
+        .animate-draw {
+            animation: drawStroke 1.5s ease-out;
+        }
+
+        /* ============================================
+           KEYFRAME ANIMATIONS
+           ============================================ */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        @keyframes scaleAnim {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes drawStroke {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .icons-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SECTION: Header -->
+        <header class="header">
+            <h1>Dashboard & Analytics Icons</h1>
+            <p class="subtitle">Professional SaaS icon set for data visualization and metrics</p>
+            <span class="category">General SaaS Icons - Category 1 of 8</span>
+        </header>
+        
+        <!-- SECTION: Icons Grid -->
+        <div class="icons-grid" id="iconsGrid"></div>
+    </div>
+
+    <script>
+        /* ============================================
+           ICON DATA ARRAY
+           Each icon includes SVG markup, use cases, and recommended contexts
+           ============================================ */
+        const icons = [
+            {
+                id: 1,
+                name: "Bar Chart",
+                animation: "animate-bounce",
+                useCase: "Display statistical data, comparisons, revenue by period, performance metrics",
+                recommended: "Dashboards, Reports, Analytics",
+                svg: `<svg viewBox="0 0 100 100">
+                    <rect x="15" y="60" width="15" height="30" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <rect x="40" y="40" width="15" height="50" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <rect x="65" y="25" width="15" height="65" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="10" y1="90" x2="90" y2="90" stroke="currentColor" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 2,
+                name: "Line Chart",
+                animation: "animate-draw",
+                useCase: "Show trends over time, growth metrics, time-series data, stock prices",
+                recommended: "Trend Analysis, Growth Tracking",
+                svg: `<svg viewBox="0 0 100 100">
+                    <polyline points="15,70 35,50 55,60 75,30 90,40" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="15" cy="70" r="4" fill="currentColor"/>
+                    <circle cx="35" cy="50" r="4" fill="currentColor"/>
+                    <circle cx="55" cy="60" r="4" fill="currentColor"/>
+                    <circle cx="75" cy="30" r="4" fill="currentColor"/>
+                    <circle cx="90" cy="40" r="4" fill="currentColor"/>
+                    <line x1="10" y1="85" x2="90" y2="85" stroke="currentColor" stroke-width="2"/>
+                    <line x1="10" y1="85" x2="10" y2="15" stroke="currentColor" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 3,
+                name: "Pie Chart",
+                animation: "animate-spin",
+                useCase: "Display proportions, percentages, market share, budget allocation",
+                recommended: "Distribution, Breakdown Views",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="50" y1="50" x2="50" y2="15" stroke="currentColor" stroke-width="3"/>
+                    <line x1="50" y1="50" x2="80" y2="35" stroke="currentColor" stroke-width="3"/>
+                    <path d="M50 15 A35 35 0 0 1 80 35" stroke="currentColor" stroke-width="3" fill="rgba(99, 102, 241, 0.2)"/>
+                </svg>`
+            },
+            {
+                id: 4,
+                name: "Dashboard Grid",
+                animation: "animate-scale",
+                useCase: "Dashboard navigation, widget layout, module selector, layout switcher",
+                recommended: "Main Navigation, Admin Panels",
+                svg: `<svg viewBox="0 0 100 100">
+                    <rect x="15" y="15" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <rect x="55" y="15" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <rect x="15" y="55" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <rect x="55" y="55" width="30" height="30" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+                </svg>`
+            },
+            {
+                id: 5,
+                name: "KPI Metric",
+                animation: "animate-pulse",
+                useCase: "Key performance indicators, goal tracking, target metrics, performance cards",
+                recommended: "KPI Cards, Metrics Display",
+                svg: `<svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <polyline points="35,50 45,60 65,35" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M50 15 L55 25 L45 25 Z" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 6,
+                name: "Report Document",
+                animation: "animate-bounce",
+                useCase: "Generate reports, export data, view analytics, create summaries",
+                recommended: "Report Generation, Documentation",
+                svg: `<svg viewBox="0 0 100 100">
+                    <path d="M30 15 L30 85 L70 85 L70 30 L55 15 Z" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <polyline points="55,15 55,30 70,30" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="40" y1="45" x2="60" y2="45" stroke="currentColor" stroke-width="2"/>
+                    <line x1="40" y1="55" x2="60" y2="55" stroke="currentColor" stroke-width="2"/>
+                    <line x1="40" y1="65" x2="55" y2="65" stroke="currentColor" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 7,
+                name: "Data Export",
+                animation: "animate-bounce",
+                useCase: "Export data to CSV/PDF, download reports, data extraction, bulk export",
+                recommended: "Export Functions, Data Download",
+                svg: `<svg viewBox="0 0 100 100">
+                    <rect x="25" y="30" width="50" height="45" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="50" y1="40" x2="50" y2="60" stroke="currentColor" stroke-width="3"/>
+                    <polyline points="40,50 50,60 60,50" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="30" y1="70" x2="70" y2="70" stroke="currentColor" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 8,
+                name: "Filter Funnel",
+                animation: "animate-pulse",
+                useCase: "Data filtering, search refinement, query builder, advanced filters",
+                recommended: "List Filtering, Search",
+                svg: `<svg viewBox="0 0 100 100">
+                    <path d="M20 25 L80 25 L60 50 L60 75 L40 85 L40 50 Z" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="35" y1="35" x2="65" y2="35" stroke="currentColor" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 9,
+                name: "Sort Arrows",
+                animation: "animate-bounce",
+                useCase: "Sort data ascending/descending, list ordering, rank organization",
+                recommended: "Table Sorting, Lists",
+                svg: `<svg viewBox="0 0 100 100">
+                    <polyline points="40,60 50,50 60,60" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="50" y1="50" x2="50" y2="30" stroke="currentColor" stroke-width="3"/>
+                    <polyline points="40,50 50,60 60,50" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <line x1="50" y1="60" x2="50" y2="80" stroke="currentColor" stroke-width="3"/>
+                </svg>`
+            },
+            {
+                id: 10,
+                name: "Refresh Sync",
+                animation: "animate-spin",
+                useCase: "Reload data, synchronize, update content, refresh view",
+                recommended: "Data Refresh, Real-time Updates",
+                svg: `<svg viewBox="0 0 100 100">
+                    <path d="M70 30 C70 30 60 20 50 20 C35 20 25 30 25 45 C25 60 35 70 50 70 C60 70 70 60 70 50" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <polyline points="60,30 70,30 70,40" fill="currentColor"/>
+                </svg>`
+            }
+        ];
+
+        /* ============================================
+           DOM MANIPULATION & EVENT HANDLING
+           ============================================ */
+        const iconsGrid = document.getElementById('iconsGrid');
+
+        // Render all icons
+        icons.forEach(icon => {
+            const card = document.createElement('div');
+            card.className = 'icon-card';
+            card.innerHTML = `
+                <div class="icon-wrapper">
+                    ${icon.svg}
+                </div>
+                <div class="icon-info">
+                    <h3>${icon.name}</h3>
+                    <p class="use-case">${icon.useCase}</p>
+                    <span class="recommended">${icon.recommended}</span>
+                </div>
+            `;
+
+            // Click event to trigger animation
+            card.addEventListener('click', function() {
+                const svgElement = this.querySelector('.icon-wrapper svg');
+                
+                // Remove existing animation
+                svgElement.className = '';
+                
+                // Trigger reflow to restart animation
+                void svgElement.offsetWidth;
+                
+                // Add animation class
+                svgElement.classList.add(icon.animation);
+                
+                // Remove animation class after completion
+                setTimeout(() => {
+                    svgElement.className = '';
+                }, 1500);
+            });
+
+            iconsGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

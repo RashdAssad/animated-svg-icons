@@ -1,0 +1,62 @@
+# NPM Ignore - Files not to publish
+
+# Source files
+src/
+tests/
+public/
+
+# Build configs
+vite.config.ts
+vite.config.lib.ts
+tsconfig.json
+tsconfig.node.json
+playwright.config.ts
+
+# Development files
+.eslintrc.json
+.prettierrc
+.prettierignore
+.gitignore
+.npmignore
+
+# Documentation (keep only README)
+DEV_SETUP.md
+SETUP_COMPLETE.md
+PROGRESS_REPORT.md
+FINAL_SUMMARY.md
+RECOMMENDATIONS.md
+QUICK_START.md
+MASTER_PLAN_7_STEPS.md
+NPM_PUBLISHING_GUIDE.md
+
+# Test files
+*.spec.ts
+*.test.ts
+
+# IDE
+.vscode/
+.idea/
+
+# Cache
+node_modules/
+.cache/
+.parcel-cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+tmp_rovodev_*
+*.tmp
+
+# Git
+.git/
+.gitattributes
+
+# CI/CD
+.github/
+
+# Other
+index.html
+scripts/
